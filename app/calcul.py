@@ -6,3 +6,4 @@ def division(a, b):
         raise ValueError("La division par zéro est impossible.")
     return a / b
 #Modification pour tester le pipeline
+#2eme test
