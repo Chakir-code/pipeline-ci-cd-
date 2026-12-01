@@ -1,0 +1,30 @@
+name: Pipeline CI/CD - Tests et image Docker
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  tests-et-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Exécuter les tests unitaires
+        run: python -m unittest discover -s tests -v
+
+      - name: Construire l'image Docker
+        if: success()
+        run: docker build -t demo-ci-cd:latest .
+
+      - name: Afficher l'image construite
+        if: success()
+        run: docker images demo-ci-cd:latest
